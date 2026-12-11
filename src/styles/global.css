@@ -16,6 +16,10 @@ body {
   color: var(--color-text);
   font-family: var(--font-base);
   line-height: 1.6;
+  /* 日本語を文節の区切りで改行する（今はChromeだけ。効かないブラウザでは今までどおり） */
+  word-break: auto-phrase;
+  /* 最後の行に1語だけ残らないようにする */
+  text-wrap: pretty;
 }
 
 /* 背景の写真

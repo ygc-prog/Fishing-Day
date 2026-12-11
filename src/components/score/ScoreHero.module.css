@@ -50,6 +50,7 @@
 .note {
   color: var(--color-text-sub);
   font-size: 0.6875rem;
+  text-wrap: balance; /* 中央寄せの2行の長さをそろえる */
 }
 
 @media(min-width: 1024px){

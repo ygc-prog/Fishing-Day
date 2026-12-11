@@ -7,6 +7,7 @@
 .label {
   color: var(--color-text-sub);
   font-size: 0.75rem;
+  word-break: keep-all; /* 言葉の途中で切らず、「（」の前で改行する */
 }
 
 .value {

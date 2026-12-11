@@ -5,6 +5,11 @@
   text-align: right;
 }
 
+/* 説明の文が入る複数行の注意は、行の頭がそろうように左寄せ */
+div.note {
+  text-align: left;
+}
+
 .note a {
   color: inherit;
 }

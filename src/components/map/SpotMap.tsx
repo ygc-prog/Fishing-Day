@@ -82,11 +82,20 @@ export default function SpotMap({spots, onSelect}: SpotMapProps) {
       iconSize: [16, 16]
     });
 
+    // マウスがあるかどうか
+    const canHover = window.matchMedia("(hover: hover)").matches;
+
     spots.forEach((spot) => {
-      L.marker([spot.latitude, spot.longitude], {icon, title: spot.name})
-        .bindTooltip(spot.name) // カーソル合わせで名前表示
-        .on("click", () => onSelectRef.current(spot.id)) // クリックイベント
+      const marker = L.marker([spot.latitude, spot.longitude], {icon, title: spot.name})
+        .bindPopup(
+          createPopupContent(spot, () => onSelectRef.current(spot.id)),
+          {closeButton: false}
+        )
         .addTo(markers); // ピンを追加
+      
+      if(canHover){
+        marker.bindTooltip(spot.name);
+      }
     });
   }, [spots])
 
@@ -95,4 +104,23 @@ export default function SpotMap({spots, onSelect}: SpotMapProps) {
       <div className={styles.map} ref={containerRef} /> 
     </Card>
   );
+}
+
+// ピンの吹き出しの中身（釣り場の名前と「見る」ボタン）を作る
+function createPopupContent(spot: FishingSpot, onOpen: () => void): HTMLElement {
+  const wrap = document.createElement("div");
+  wrap.className = styles.popup;
+
+  const name = document.createElement("p");
+  name.className = styles.popupName;
+  name.textContent = spot.name; // 文字のまま入れる（HTMLとして読まれない）
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = styles.popupButton;
+  button.textContent = "この釣り場を見る";
+  button.addEventListener("click", onOpen); // 押されたら釣り場の画面へ
+
+  wrap.append(name, button);
+  return wrap;
 }
