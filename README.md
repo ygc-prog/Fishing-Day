@@ -2,8 +2,12 @@
 
 関東（神奈川・東京・千葉）の海釣りスポットの「今日の釣りのコンディション」を、天気・波・水温・潮から100点満点で表示するWebアプリです。
 
-![釣り場の画面](docs/images/spot.png)
-![データ画面](docs/images/data.png)
+**デモ：** https://fishing-day-〜.vercel.app
+
+<p>
+  <img src="docs/images/spot.png" alt="釣り場の画面" width="300">
+  <img src="docs/images/data.png" alt="データ画面" width="300">
+</p>
 
 ## 主な機能
 
