@@ -1,0 +1,15 @@
+.sun {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 太陽のアイコン */
+.icon {
+  color: var(--color-accent);
+  vertical-align: -0.125em; /* 文字の高さに合わせる */
+}
+
+.unavailable {
+  color: var(--color-text-sub);
+}

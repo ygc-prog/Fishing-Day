@@ -1,0 +1,109 @@
+/* アプリ全体に効くスタイル */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-base);
+  line-height: 1.6;
+}
+
+/* 背景の写真
+  スマホ：画面に固定する（ページ全体に敷くと、縦に長すぎて写真が大きく拡大されるため）
+   （background-attachment: fixed はiPhoneで効かないので、固定した疑似要素を使う） */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    /* 文字が読めるように、写真の上に暗い色を重ねる */
+    linear-gradient(rgb(4 16 30 / 0.38), rgb(4 16 30 / 0.42) 50%, rgb(4 16 30 / 0.58)),
+    url("/bg-sea.jpg") center 30% / cover no-repeat,
+    var(--color-bg);
+}
+
+/* PC：ページ全体に1枚で敷き、スクロールで一緒に動かす（写真の全体が見えるように） */
+@media (min-width: 1024px) {
+  body {
+    position: relative; /* 疑似要素の大きさを、ページ全体に合わせるため */
+  }
+
+  body::before {
+    position: absolute;
+    background-position: center top;
+  }
+}
+
+a {
+  color: var(--color-text-sub);
+}
+
+a:hover {
+  color: var(--color-text);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0; /* 余白は各部分で指定 */
+}
+
+/* フォーム部品にも同じフォント */
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+}
+
+/* 押している間、少し縮む */
+button:active {
+  transform: scale(0.96);
+}
+
+/* マウスが使える端末だけ：乗せると少し明るく、リンクは下線 */
+@media (hover: hover) {
+  button:hover {
+    filter: brightness(1.12);
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+/* キーボード操作中の位置を分かるように */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* 端末で「動きを減らす」を選んでいる人には、動きを止める
+   （none にすると最初の透明な状態で止まることがあるので、一瞬で終わらせる） */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,44 @@
+.dialog {
+  width: min(720px, calc(100vw - var(--space-3) * 2));
+  padding: 0; /* 余白は中の .body に付ける（幕のクリック判定のため） */
+  background-color: var(--color-glass-dense);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: none;
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-card);
+  color: var(--color-text);
+}
+
+/* 後ろの暗い幕 */
+.dialog::backdrop {
+  background-color: rgb(4 16 30 / 0.5);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.close {
+  min-height: var(--tap-size);
+  padding: 0 var(--space-3);
+  background-color: var(--color-tile);
+  border: none;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  color: var(--color-text);
+}

@@ -1,0 +1,184 @@
+/* 満潮・干潮の文字を、時刻の位置に並べる */
+.events {
+  position: relative;
+  height: 52px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.event {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  transform: translateX(-50%); /* 中央を時刻の位置に合わせる */
+}
+
+.event[data-align="start"] {
+  align-items: flex-start;
+  transform: none;
+}
+
+.event[data-align="end"] {
+  align-items: flex-end;
+  transform: translateX(-100%);
+}
+
+.eventName {
+  color: var(--color-text-sub);
+}
+
+/* 潮と点数をまとめる枠 */
+.plot {
+  position: relative;
+}
+
+.band,
+.cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+/* おすすめ時間帯の背景（魚を変えて位置が変わる時は、なめらかに動かす） */
+.band {
+  background-color: var(--color-good);
+  opacity: 0.1;
+  transition: left 0.3s ease, width 0.3s ease;
+}
+
+/* 選んだ時刻の縦線（選び直すと、すーっと移動する） */
+.cursor {
+  border-left: 1px dashed var(--color-text);
+  transition: left 0.25s ease;
+}
+
+.tide,
+.noTide,
+.chart {
+  position: relative; /* 背景と縦線より手前に表示 */
+}
+
+.tide {
+  padding-bottom: var(--space-2);
+  border-bottom: 0.5px solid var(--color-border);
+}
+
+.noTide {
+  color: var(--color-text-sub);
+  font-size: 0.75rem;
+}
+
+/* 24本の列を横に並べる。位置を潮の曲線とそろえるため、gapは使わない */
+.chart {
+  display: flex;
+  height: 110px;
+  margin-top: var(--space-2);
+}
+
+/* 1時間分の列（列全体をタップできる） */
+.column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end; /* 棒を下にそろえる */
+  min-width: 0;
+  padding: 0 1px; /* 棒どうしのすき間 */
+  background-color: transparent;
+  border: none;
+}
+
+.bar {
+  width: 100%;
+  background-color: var(--color-bar);
+  border-radius: 3px 3px 0 0;
+}
+
+/* おすすめ時間帯の棒 */
+.bar[data-recommended="true"] {
+  background-color: var(--color-good);
+  box-shadow: 0 0 8px rgb(198 255 61 / 0.35);
+}
+
+/* 判定できない時間は、点線の目印 */
+.bar[data-empty="true"] {
+  height: 6px;
+  background-color: transparent;
+  border: 1px dashed var(--color-text-sub);
+}
+
+/* 4等分すると、各文字の左端が0・6・12・18時になる */
+.axis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: var(--space-1);
+  color: var(--color-text-sub);
+  font-size: 0.6875rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  font-size: 0.75rem;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.markScore,
+.markBest {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.markScore {
+  background-color: var(--color-bar);
+}
+
+.markBest {
+  background-color: var(--color-good);
+}
+
+.markTide {
+  width: 14px;
+  height: 3px;
+  background-color: var(--color-tide);
+}
+
+.detail {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-tile);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+
+  strong{
+    margin-left: var(--space-3);
+  }
+}
+
+.note {
+  margin-top: var(--space-2);
+  color: var(--color-text-sub);
+  font-size: 0.6875rem;
+}
+
+@media(min-width:1024px){
+  .chart{
+    height: 140px;
+  }
+}

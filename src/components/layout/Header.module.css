@@ -1,0 +1,62 @@
+/* 下の線画面の端まで */
+.header {
+  background-color: rgb(4 16 30 / 0.5); /* ぼかさず、写真を暗くするだけ */
+  border-bottom: 0.5px solid var(--color-border);
+}
+
+/* 中身は幅制限,中央配置 */
+/* スマホ：1段で、ロゴ・地図のボタン・☆を横に並べる */
+.inner {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas: "title selector action";
+  align-items: center;
+  gap: var(--space-3) var(--space-2);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-3);
+}
+
+.title{
+  grid-area: title;
+}
+
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.selector{
+  grid-area: selector;
+}
+
+.action{
+  grid-area: action;
+}
+
+.logo {
+  font-family: var(--font-num);
+  font-size: clamp(1.75rem, 7vw, 2.25rem); /* 最小, 基本, 最大 */
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.accent {
+  color: var(--color-accent);
+}
+
+.tagline {
+  margin-top: var(--space-1);
+  color: var(--color-text-sub);
+  font-size: 0.875rem;
+}
+
+/* PC用 */
+@media (min-width: 1024px) {
+  .inner{
+    grid-template-columns: 1fr 260px auto;
+    grid-template-areas: "title selector action";
+  }
+}

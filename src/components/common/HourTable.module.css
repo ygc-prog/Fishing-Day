@@ -1,0 +1,176 @@
+.wrapper {
+  --label-width: 4rem; /* 左の項目名の列の幅 */
+  --fade-width: 2rem; /* フェードの幅 */
+  --row-even-bg: color-mix(in srgb, var(--color-text) 5%, var(--color-surface));
+  --score-width: 3.5rem; /* 右の点数の列の幅 */
+
+  position: relative; /* フェードの位置の基準 */
+}
+
+/* 幅に入らない時は、表の中だけ横にスクロール */
+.scroll {
+  overflow-x: auto;
+}
+
+/* 端のフェード(左右とも、通常は隠しておく) */
+.wrapper::before,
+.wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--fade-width);
+  z-index: 2; /* 項目名の列より手前 */
+  pointer-events: none; /* 下の表を操作できるように */
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+/* 左：項目名の列の右隣に置く */
+.wrapper::before {
+  left: var(--label-width);
+  background: linear-gradient(to right, var(--color-surface), transparent);
+}
+
+.wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-surface), transparent);
+}
+
+/* 点数がある時はその左に */
+.wrapper[data-score="true"]::after{
+  right:var(--score-width);
+}
+
+/* 左にまだ隠れている列がある時だけ、左のフェードを出す */
+.wrapper[data-edge="middle"]::before,
+.wrapper[data-edge="end"]::before {
+  opacity: 1;
+}
+
+/* 右にまだ隠れている列がある時だけ、右のフェードを出す */
+.wrapper[data-edge="start"]::after,
+.wrapper[data-edge="middle"]::after {
+  opacity: 1;
+}
+
+.table {
+  width: 100%;
+  min-width: 70rem;
+  /* stickyのセルは、collapseだと枠線が一緒に動かないので separate にする */
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  height: 2.5rem;
+  padding: 0 var(--space-1);
+  border-bottom: 0.5px solid var(--color-border);
+  text-align: center;
+  font-weight: 500;
+}
+
+/* 1行おきに背景を変える(スクロールで下の文字が透けないよう、色は塗りつぶす) */
+.table tbody tr:nth-child(even) td,
+.table tbody tr:nth-child(even) th {
+  background-color: var(--row-even-bg);
+}
+
+/* 選んだ時刻の列(下の背景色は残して、色を重ねる) */
+.table td[data-selected="true"] {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--color-accent) 18%, transparent),
+    color-mix(in srgb, var(--color-accent) 18%, transparent)
+  );
+}
+
+.hour {
+  padding: 2px var(--space-2);
+  border-radius: 8px;
+}
+
+/* 一番上の時刻は、丸で目立たせる */
+.table thead [data-selected="true"] .hour {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 800;
+}
+
+/* 左端の項目名の列(横スクロールしても残す) */
+.table th[scope="row"],
+.corner {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: var(--label-width);
+  min-width: var(--label-width);
+  background-color: var(--color-surface); /* 透明だと、下を通る列が透ける */
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table .score {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  width: var(--score-width);
+  min-width: var(--score-width);
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.label {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.unit {
+  display: block;
+  color: var(--color-text-sub);
+  font-size: 0.625rem;
+  line-height: 1.2;
+}
+
+.missing {
+  color: var(--color-text-sub);
+}
+
+/* 画面には出さず、読み上げだけに使う */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media(min-width: 1024px){
+  .wrapper{
+    --label-width: 3.5rem;
+    --score-width: 3rem;
+  }
+
+  .table {
+    min-width: 0;
+    font-size: 0.75rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 0 2px;
+  }
+
+  .label {
+    font-size: 0.75rem;
+  }
+
+  .hour {
+    padding: 2px;
+  }
+}

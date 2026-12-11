@@ -1,0 +1,42 @@
+/* 入りきらない場合横にスクロール */
+.list {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding: var(--space-1); /* 選択中の枠線が切れないようにする */
+}
+
+.button {
+  flex-shrink: 0; /* ボタンを縮ませない */
+  min-height: var(--tap-size);
+  padding: 0 var(--space-3);
+  background-color: var(--color-glass-dense);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: none;
+  box-shadow: var(--glass-shadow);
+  border-radius: 999px; /* 両端を丸くする */
+  font-weight: 700;
+}
+
+/* aria-pressed の値を使って、選択中のみデザイン変更 */
+.button[aria-pressed="true"] {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 800;
+  box-shadow: 0 4px 16px rgb(198 255 61 / 0.25);
+  animation: pop 0.25s ease-out; /* 選ばれた瞬間に1回はねる */
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* PC：左の列に縦に並べる */
+@media (min-width: 1024px) {
+  .list {
+    flex-direction: column;
+  }
+}

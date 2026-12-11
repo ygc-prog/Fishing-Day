@@ -1,0 +1,72 @@
+.hero {
+  --score-color: var(--color-text-sub); /* 判定できない時の色 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+/* 点数の段階ごとに、色の変数を上書き */
+.hero[data-level="great"] {
+  --score-color: var(--color-score-great);
+}
+
+.hero[data-level="good"] {
+  --score-color: var(--color-score-good);
+}
+
+.hero[data-level="fair"] {
+  --score-color: var(--color-score-fair);
+}
+
+.hero[data-level="poor"] {
+  --score-color: var(--color-score-poor);
+}
+
+.hero[data-level="bad"] {
+  --score-color: var(--color-score-bad);
+}
+
+.meta {
+  color: var(--color-text-sub);
+  font-size: 0.8125rem;
+}
+
+.body,
+.summary{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+.comment {
+  color: var(--score-color);
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.note {
+  color: var(--color-text-sub);
+  font-size: 0.6875rem;
+}
+
+@media(min-width: 1024px){
+  .hero{
+    justify-content: center;
+    height: 100%;
+  }
+
+  .body{
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+
+  .summary{
+    align-items: flex-start;
+    width: auto;
+    text-align: left;
+  }
+}

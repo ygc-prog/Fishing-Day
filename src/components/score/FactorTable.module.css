@@ -1,0 +1,46 @@
+.coverage {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-sub);
+  font-size: 0.8125rem;
+}
+
+/* 時間帯・月 */
+.singles {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+}
+
+.single {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background-color: var(--color-tile);
+  border-radius: var(--radius);
+}
+
+.name {
+  color: var(--color-text-sub);
+  font-size: 0.8125rem;
+}
+
+.data {
+  margin: 0; /* <dd>の初期の左余白を消す */
+}
+
+.points {
+  margin: 0;
+  color: var(--color-accent);
+  font-family: var(--font-num);
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin-top: var(--space-2);
+  color: var(--color-text-sub);
+  font-size: 0.6875rem;
+}

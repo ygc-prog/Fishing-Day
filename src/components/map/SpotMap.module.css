@@ -1,0 +1,31 @@
+/* 地図の枠。高さを決めないと、Leaflet の地図は表示されない */
+.map {
+  height: 360px;
+  border-radius: var(--radius-card);
+  isolation: isolate; /* Leaflet の重なり順(z-index)を、この枠の中に閉じ込める */
+}
+
+/* ピンの外枠（Leaflet が付ける枠。背景は透明にする） */
+.pinWrap {
+  background: none;
+  border: 0;
+}
+
+/* ピン本体：画像を使わず、CSSだけで作る丸 */
+.pin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-accent, #ff7a45);
+  border: 3px solid var(--color-on-accent);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+/* マウスを乗せると、少し大きく */
+@media (hover: hover) {
+  .pin:hover {
+    transform: scale(1.3);
+  }
+}

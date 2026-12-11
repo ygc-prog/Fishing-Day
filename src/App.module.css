@@ -1,0 +1,68 @@
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3); /* カード同士の間隔 */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-3);
+}
+
+/* カードを順番に出すための遅れ（中のカードが --rise-delay を使う） */
+.main > :nth-child(3) { --rise-delay: 0.06s; }
+.main > :nth-child(4) { --rise-delay: 0.12s; }
+.main > :nth-child(5) { --rise-delay: 0.18s; }
+.main > :nth-child(n + 6) { --rise-delay: 0.24s; }
+
+/* お気に入りと対象魚 */
+.side{
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* 見出しはPCだけで出す */
+.sideHeading {
+  display: none;
+}
+
+@media(min-width: 1024px){
+  .main{
+    display: grid;
+    /* グリッドの列の幅      一列目の幅　残りを同じ幅の三列 */
+    grid-template-columns: 200px repeat(3, minmax(0, 1fr));
+  }
+
+  .side{
+    grid-column: 1; /* 一列目に置く　*/
+    grid-row: 1 / span 3;
+    align-self: start;
+    gap: var(--space-2);
+  }
+
+  .sideHeading{
+    display: block;
+    color: var(--color-text-sub);
+    font-size: 0.8rem;
+  }
+
+  .score,
+  .weather{
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .score{
+    grid-column: 2 / span 2;
+  }
+
+  .weather{
+    grid-column: 4;
+  }
+
+  .wide{
+    grid-column: 2 / -1; /*二列目から端まで*/
+  }
+
+}

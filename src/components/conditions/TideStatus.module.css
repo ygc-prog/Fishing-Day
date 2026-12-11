@@ -1,0 +1,14 @@
+.wrapper {
+  margin-bottom: var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.main {
+  color: var(--color-tide);
+  font-weight: 800;
+}
+
+.sub {
+  color: var(--color-text-sub);
+  font-size: 0.75rem;
+}

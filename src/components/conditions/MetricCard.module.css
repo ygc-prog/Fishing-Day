@@ -1,0 +1,25 @@
+.card {
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-tile);
+  border-radius: var(--radius);
+}
+
+.label {
+  color: var(--color-text-sub);
+  font-size: 0.75rem;
+}
+
+.value {
+  margin: 0; /* <dd>の初期の左余白を消す */
+  font-family: var(--font-num);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* データが取れなかった項目 */
+.value[data-unavailable="true"] {
+  color: var(--color-text-sub);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
